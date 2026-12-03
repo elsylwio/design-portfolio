@@ -656,7 +656,7 @@
       capy2.style.transition = 'stroke-dashoffset 2000ms cubic-bezier(0.65,0,0.35,1)';
       capy2.style.strokeDashoffset = 0;
     });
-    setTimeout(()=>{ walker.style.transition='none'; done(); }, 2000);
+    setTimeout(()=>{ walker.style.transition='none'; done(); }, 1500);
   }
 
   // Phase B — swirl: spin + shrink + glide to the bottom
@@ -824,7 +824,7 @@
     capy2.style.strokeDasharray='none'; capy2.style.strokeDashoffset=0;
     document.querySelector('.intro').classList.add('show');
   } else {
-    window.addEventListener('load', ()=> setTimeout(run, 400));
+    window.addEventListener('load', ()=> setTimeout(run, 150));
   }
 </script>
 <div id="cursor"></div>
