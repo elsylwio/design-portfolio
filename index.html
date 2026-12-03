@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sylwia - Product Designer</title>
+<title>Sylwia Giżanowska-Baran · Senior Product Designer</title>
+<meta name="description" content="Almost 8 years at OLX designing pricing, trust and messaging for a marketplace used by millions. Before that, Roche.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sylwia Giżanowska-Baran · Senior Product Designer">
+<meta property="og:description" content="Almost 8 years at OLX designing pricing, trust and messaging for a marketplace used by millions. Before that, Roche.">
+<meta property="og:url" content="https://strangefruit.pl/">
+<meta property="og:image" content="https://strangefruit.pl/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -277,13 +286,13 @@
     content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
     background:radial-gradient(120% 80% at 50% 110%, rgba(255,255,255,.55), transparent 60%);
   }
-  .project:hover .card-img{transform:translateY(-4px);box-shadow:0 22px 48px -22px rgba(26,26,26,.28)}
+  .project:hover .card-img,.project:focus-visible .card-img{transform:translateY(-4px);box-shadow:0 22px 48px -22px rgba(26,26,26,.28)}
   .card-img img{
     position:relative;z-index:1;display:block;width:auto;height:auto;object-fit:contain;
     filter:drop-shadow(0 18px 32px rgba(26,26,26,.22));
     transition:transform .8s cubic-bezier(.2,.8,.2,1);
   }
-  .project:hover .card-img img{transform:translateY(-10px) scale(1.02)}
+  .project:hover .card-img img,.project:focus-visible .card-img img{transform:translateY(-10px) scale(1.02)}
   /* per-device framing: how much of the mockup shows above the bottom edge */
   /* mobile projects: CSS-drawn phone in the portfolio's warm palette; the screen scrolls on hover */
   .card-img.phone{padding:40px 0 0;align-items:flex-start}
@@ -296,7 +305,7 @@
   .phone-island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:28%;height:20px;border-radius:20px;background:var(--ink);z-index:2;pointer-events:none}
   .card-img.phone img{width:100%;margin:0;filter:none;will-change:transform;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
   /* scroll time per card: long screens keep 9s, shorter ones set --scroll-dur so they move at a similar pace */
-  .project:hover .card-img.phone img{transform:translateY(calc(100cqh - 100%));transition:transform var(--scroll-dur,9s) linear}
+  .project:hover .card-img.phone img,.project:focus-visible .card-img.phone img{transform:translateY(calc(100cqh - 100%));transition:transform var(--scroll-dur,9s) linear}
   /* tablet project: same CSS frame language as the phone, landscape */
   .card-img.tablet{padding:0;align-items:center}
   .tablet-frame{
@@ -314,7 +323,7 @@
     box-shadow:inset 0 0 0 1px rgba(26,26,26,.1), inset 0 0 0 2px rgba(26,26,26,.03);
   }
   .card-img.tablet img{width:100%;margin:0;filter:none}
-  .project:hover .card-img.tablet img{transform:none}
+  .project:hover .card-img.tablet img,.project:focus-visible .card-img.tablet img{transform:none}
   /* desktop projects: browser-chrome window, same markup as ui-explorations; the page scrolls inside on hover */
   .card-img.browser{padding:40px 36px 0;align-items:flex-start}
   .window{
@@ -327,7 +336,7 @@
   .window-bar .url{margin-left:10px;flex:1;height:14px;background:#fff;border:1px solid #e3e3ea;border-radius:7px;max-width:260px}
   .window-screen{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:size;background:#fff}
   .card-img.browser img{width:100%;margin:0;filter:none;will-change:transform;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-  .project:hover .card-img.browser img{transform:translateY(calc(100cqh - 100%));transition:transform 7s linear}
+  .project:hover .card-img.browser img,.project:focus-visible .card-img.browser img{transform:translateY(calc(100cqh - 100%));transition:transform 7s linear}
   .card-img.empty{align-items:center}
   .card-img.empty .soon{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--muted);letter-spacing:-.01em}
   .card-hint{
@@ -335,7 +344,7 @@
     background:rgba(255,255,255,.85);backdrop-filter:blur(6px);padding:5px 10px;border-radius:20px;
     opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none;
   }
-  .project:hover .card-hint{opacity:1;transform:none}
+  .project:hover .card-hint,.project:focus-visible .card-hint{opacity:1;transform:none}
   .tag{display:inline-flex;align-items:center;background:var(--paper);color:var(--muted);font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
   .card-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:20px;padding:0 4px}
   .card-meta h3{font-family:'Fraunces',serif;font-weight:400;font-size:26px;letter-spacing:-.01em}
@@ -347,12 +356,13 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
     .reveal{opacity:1;transform:none;transition:none}
-    .project:hover .card-img,.project:hover .card-img img{transform:none;transition:none}
+    .project:hover .card-img,.project:hover .card-img img,.project:focus-visible .card-img,.project:focus-visible .card-img img{transform:none;transition:none}
   }
   .card-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .chip{font-size:11.5px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);letter-spacing:.01em}
   .arrow{display:inline-block;transition:transform .35s ease}
-  .project:hover .arrow{transform:translate(4px,-4px)}
+  .project:focus-visible{outline:2px solid var(--ink);outline-offset:8px;border-radius:18px}
+  .project:hover .arrow,.project:focus-visible .arrow{transform:translate(4px,-4px)}
 
   /* CONTACT / FOOTER */
   .page-wrap{
@@ -373,8 +383,10 @@
   .foot-links a:hover{opacity:1}
   .copy{font-size:13px;color:var(--muted)}
 </style>
+<style>.skip-link{position:absolute;left:16px;top:-80px;z-index:10000;background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:8px;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}#content:focus{outline:none}</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <nav>
   <a href="#" id="logoHome" aria-label="Scroll to top"><img class="brand-logo" src="logo.png" alt="Strangefruit"></a>
@@ -393,14 +405,14 @@
   <a href="#contact">Contact</a>
 </div>
 
-<div class="page-wrap">
+<div class="page-wrap" id="content" tabindex="-1">
 
 <div class="hero">
   <div class="intro">
-    <div class="eyebrow">Product Designer</div>
+    <div class="eyebrow">Senior Product Designer &middot; Pozna&#324;</div>
     <h1>Hello,<br>I'm <em>Sylwia</em></h1>
     <p class="tagline">I design calm, considered products in a <em>noisy</em> world.</p>
-    <p class="sub">The capybara isn't just decoration. She's a reminder that good design doesn't have to shout to make an impact.</p>
+    <p class="sub">For almost 8 years at OLX, I shaped pricing, trust and messaging for a marketplace used by millions. Before that, Roche.</p>
   </div>
 
   <svg class="stage" viewBox="0 0 1400 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -450,13 +462,13 @@
       </svg>
     </div>
     <div>
-      <p>With 15+ years in design, I've worked across healthcare and e-commerce, creating digital products that make a difference in people's everyday lives. From complex systems and data-rich applications to large-scale consumer experiences, I enjoy making technology feel intuitive, useful and human.</p>
-      <p>My approach combines strategic thinking, systems perspective and hands-on design craft. I'm always looking for smarter ways to work, exploring how AI can streamline everyday design processes, accelerate exploration and reduce repetitive tasks — leaving more room for creativity, experimentation and problem-solving.</p>
-      <p>I believe good design is about more than how things look. It's about understanding people, finding clarity in complexity and making things work better.</p>
+      <p>With 15+ years in design, I've worked on marketplaces and enterprise tools. At OLX I designed chat, ratings and reviews, notifications and, most recently, pricing for professional sellers. At Roche I designed web and tablet tools for scientists and finance teams who don't think of themselves as tech people.</p>
+      <p>I like owning a problem end to end: framing it with research and data, exploring ideas with engineers early, testing with real users, and checking after launch whether it worked, through A/B tests, forecasts and usability scores. AI is part of how I work now. It speeds up research and prototyping, so more of my time goes to the decisions.</p>
+      <p>I care about calm, honest products: pricing people can predict, ratings they can trust, and no dark patterns.</p>
       <div class="stats">
         <div class="stat"><b>15+</b><small>Years designing</small></div>
-        <div class="stat"><b>2</b><small>Industries explored</small></div>
-        <div class="stat"><b>1</b><small>Human-centred approach</small></div>
+        <div class="stat"><b>8</b><small>Years at OLX</small></div>
+        <div class="stat"><b>10M</b><small>OLX users I designed for</small></div>
       </div>
     </div>
   </div>
@@ -471,29 +483,29 @@
     </div>
     <div class="projects">
 
-      <a class="project t-mauve reveal" style="--i:0" href="pay-per-use.html">
+      <a class="project t-blush reveal" style="--i:0" href="ratings-and-reviews.html">
         <div class="card-img phone">
-          <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen"><img src="images/payperuse/Mobile-Choose package.png" alt="Pay Per Use: choose your package screen"></div></div>
-          <span class="card-hint">Hover to scroll &middot; read case study</span>
+          <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen" style="--scroll-dur:7.3s"><img src="images/ratings-received.webp" alt="Ratings and Reviews: Ratings received screen with score, buyer feedback and individual ratings"></div></div>
+          <span class="card-hint">Read case study</span>
         </div>
         <div class="card-meta">
           <div>
-            <h3>Pay Per Use</h3>
-            <p>A new OLX billing model, designed with AI from brief to prototype</p>
+            <h3>Ratings and Reviews</h3>
+            <p>Owned the design of OLX's new transactional ratings, live in 3 markets. 3.6M ratings in 7 months, 155% of forecast.</p>
           </div>
           <span class="tag">Ecommerce</span>
         </div>
       </a>
 
-      <a class="project t-blush reveal" style="--i:1" href="ratings-and-reviews.html">
+      <a class="project t-mauve reveal" style="--i:1" href="pay-per-use.html">
         <div class="card-img phone">
-          <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen" style="--scroll-dur:7.3s"><img src="images/ratings-received.webp" alt="Ratings and Reviews: Ratings received screen with score, buyer feedback and individual ratings"></div></div>
-          <span class="card-hint">Hover to scroll &middot; read case study</span>
+          <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen"><img src="images/payperuse/Mobile-Choose package.png" alt="Pay Per Use: choose your package screen"></div></div>
+          <span class="card-hint">Read case study</span>
         </div>
         <div class="card-meta">
           <div>
-            <h3>Ratings and Reviews</h3>
-            <p>Rebuilding OLX's trust layer between buyers and sellers</p>
+            <h3>Pay Per Use</h3>
+            <p>Led the design of usage-based pricing for 5,882 OLX sellers. UMUX-Lite 85 against a target of 70, tested with 30 sellers.</p>
           </div>
           <span class="tag">Ecommerce</span>
         </div>
@@ -506,7 +518,7 @@
         <div class="card-meta">
           <div>
             <h3>Chat</h3>
-            <p>Redesigning how OLX buyers and sellers talk to each other</p>
+            <p>Redesigned OLX chat on web and in the iOS and Android apps, bringing the inbox, conversations and attachments into one view.</p>
           </div>
           <span class="tag">Ecommerce</span>
         </div>
@@ -519,7 +531,7 @@
         <div class="card-meta">
           <div>
             <h3>Intelligent Building</h3>
-            <p>Bringing a paper-based research facility onto one automated touchscreen system</p>
+            <p>Roche: replaced paper records in a research building with one touchscreen app, from on-site shadowing to the tablet UI.</p>
           </div>
           <span class="tag">Healthcare</span>
         </div>
@@ -532,7 +544,7 @@
         <div class="card-meta">
           <div>
             <h3>Finance Experience Map</h3>
-            <p>Turning a rarely used internal tool into one people actually want to open</p>
+            <p>Roche: redesigned a rarely used career tool, from site map to tested UI.</p>
           </div>
           <span class="tag">Healthcare</span>
         </div>
@@ -540,7 +552,7 @@
       <a class="project t-peach reveal" style="--i:1" href="ui-explorations.html">
         <div class="card-img browser">
           <div class="window"><div class="window-bar"><i></i><i></i><i></i><span class="url"></span></div><div class="window-screen"><img src="images/carbonmade/web/carbonmade-web-01.jpg" alt="728 Project fashion crowdfunding website, from UI Explorations"></div></div>
-          <span class="card-hint">Hover to scroll &middot; see the work</span>
+          <span class="card-hint">See the work</span>
         </div>
         <div class="card-meta">
           <div>
@@ -573,7 +585,6 @@
     <div class="foot-row">
       <div class="foot-links">
         <a href="https://linkedin.com/in/elsylwio" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://dribbble.com/strangefruit" target="_blank" rel="noopener">Dribbble</a>
         <a href="CV_Sylwia_Gizanowska-Baran.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:sylwia.gizanowska@gmail.com">Email</a>
       </div>
@@ -642,10 +653,10 @@
     requestAnimationFrame(()=>{
       walker.style.transition = 'opacity 400ms ease-out';
       walker.style.opacity = '1';
-      capy2.style.transition = 'stroke-dashoffset 4000ms cubic-bezier(0.65,0,0.35,1)';
+      capy2.style.transition = 'stroke-dashoffset 2000ms cubic-bezier(0.65,0,0.35,1)';
       capy2.style.strokeDashoffset = 0;
     });
-    setTimeout(()=>{ walker.style.transition='none'; done(); }, 4000 + 500);
+    setTimeout(()=>{ walker.style.transition='none'; done(); }, 2000);
   }
 
   // Phase B — swirl: spin + shrink + glide to the bottom

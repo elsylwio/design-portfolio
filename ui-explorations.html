@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>UI Explorations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Explorations · Sylwia Giżanowska-Baran</title>
+<meta name="description" content="Smaller mobile, dashboard and web projects, shown as screen boards.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UI Explorations · Sylwia Giżanowska-Baran">
+<meta property="og:description" content="Smaller mobile, dashboard and web projects, shown as screen boards.">
+<meta property="og:url" content="https://strangefruit.pl/ui-explorations.html">
+<meta property="og:image" content="https://strangefruit.pl/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -74,7 +84,8 @@
     content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
     background:radial-gradient(120% 80% at 50% 110%, rgba(255,255,255,.55), transparent 60%);
   }
-  .tile:hover .pane{transform:translateY(-4px); box-shadow:0 22px 48px -22px rgba(26,26,46,.28);}
+  .pane:focus-visible{outline:2px solid #1A1A1A; outline-offset:6px;}
+  .tile:hover .pane,.tile:focus-within .pane{transform:translateY(-4px); box-shadow:0 22px 48px -22px rgba(26,26,46,.28);}
   .tile-meta{padding:16px 6px 0;}
   .tile-title{font-weight:600; font-size:15.5px; margin-bottom:4px; display:flex; align-items:center; gap:10px;}
   .tile-desc{font-size:13.5px; color:var(--sub); line-height:1.55; margin-bottom:10px;}
@@ -87,7 +98,8 @@
     color:var(--ink); background:rgba(255,255,255,.85); backdrop-filter:blur(6px); padding:5px 10px; border-radius:20px;
     opacity:0; transform:translateY(4px); transition:opacity .3s, transform .3s; pointer-events:none;
   }
-  .tile:hover .hint{opacity:1; transform:none;}
+  .tile:hover .hint,.tile:focus-within .hint{opacity:1; transform:none;}
+  @media (hover: none){ .hint{opacity:1; transform:none;} }
 
   /* poster — a tall composite board shown edge to edge, scrolls down on hover */
   .pane.poster{padding:22px 22px 0; align-items:flex-end;}
@@ -100,7 +112,7 @@
     display:block; width:100%; height:auto; will-change:transform;
     transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
-  .tile:hover .poster-screen img{
+  .tile:hover .poster-screen img,.tile:focus-within .poster-screen img{
     transform:translateY(calc(100cqh - 100%));
     transition:transform 9s linear;
   }
@@ -125,15 +137,15 @@
     display:block; width:100%; height:auto; will-change:transform;
     transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
-  .tile:hover .window-screen img{
+  .tile:hover .window-screen img,.tile:focus-within .window-screen img{
     transform:translateY(calc(100cqh - 100%));
     transition:transform 7s linear;
   }
 
   @media (prefers-reduced-motion: reduce){
-    .tile:hover .poster-screen img,
-    .tile:hover .window-screen img{transform:none; transition:none;}
-    .tile:hover .pane{transform:none;}
+    .tile:hover .poster-screen img,.tile:focus-within .poster-screen img,
+    .tile:hover .window-screen img,.tile:focus-within .window-screen img{transform:none; transition:none;}
+    .tile:hover .pane,.tile:focus-within .pane{transform:none;}
   }
 
   /* scroll reveal */
@@ -187,6 +199,7 @@
   /* abstract line on the right of the hero, drawn on load like the footer line */
   .hero-line{position:absolute; right:56px; top:42%; transform:translateY(-50%); width:min(28%,340px); height:auto; overflow:visible; pointer-events:none; z-index:1}
   header.hero .inner{position:relative}
+  @media(max-width:640px){header.hero{padding:120px 16px 40px;} header.hero .inner{padding:32px 24px;} .wrap{padding-left:20px; padding-right:20px;}}
   @media(max-width:1000px){.hero-line{display:none}}
   .hl-tip, .hl-ring{opacity:0; transform-box:fill-box; transform-origin:center}
   .hl-mark{opacity:0; transform:scale(0); transform-box:fill-box; transform-origin:center; transition:transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s ease}
@@ -194,8 +207,10 @@
   .hl-ring.pulse{animation:hl-pulse 1.5s ease-out 2}
   @keyframes hl-pulse{from{opacity:.55; transform:scale(1)} to{opacity:0; transform:scale(3.4)}}
 </style>
+<style>.skip-link{position:absolute;left:16px;top:-80px;z-index:10000;background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:8px;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}#content:focus{outline:none}</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <nav class="site-nav">
   <a href="index.html"><img class="brand-logo" src="logo.png" alt="Strangefruit"></a>
@@ -206,7 +221,7 @@
   </div>
 </nav>
 
-<div class="page-wrap">
+<div class="page-wrap" id="content" tabindex="-1">
 
 <header class="hero">
   <div class="inner">
@@ -376,8 +391,25 @@
       lightbox.classList.add('open');
       lightbox.classList.remove('zoomed');
       document.body.style.overflow = 'hidden';
+      lastFocus = document.activeElement;
+      closeBtn.focus();
     });
+    // keyboard: the tile's frame opens the same board with Enter or Space
+    var pane = img.closest('.pane');
+    if (pane && !pane.hasAttribute('tabindex')){
+      pane.setAttribute('tabindex', '0');
+      pane.setAttribute('role', 'button');
+      pane.setAttribute('aria-label', 'Open full board: ' + (img.alt || 'screens'));
+      pane.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); img.click(); }
+      });
+    }
   });
+  var lastFocus = null;
+  // touch screens can't hover: say what a tap does instead
+  if (window.matchMedia('(hover: none)').matches){
+    document.querySelectorAll('.hint').forEach(function(h){ h.textContent = 'Tap to open'; });
+  }
 
   inner.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -400,6 +432,7 @@
     lightbox.classList.remove('open');
     lightbox.classList.remove('zoomed');
     document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); lastFocus = null; }
   }
   lightbox.addEventListener('click', close);
   closeBtn.addEventListener('click', function(e) { e.stopPropagation(); close(); });

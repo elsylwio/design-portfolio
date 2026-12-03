@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Intelligent Building Case Study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligent Building · Roche case study</title>
+<meta name="description" content="Moving a paper-based research facility onto one touchscreen app, from on-site shadowing to the final tablet UI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intelligent Building · Roche case study">
+<meta property="og:description" content="Moving a paper-based research facility onto one touchscreen app, from on-site shadowing to the final tablet UI.">
+<meta property="og:url" content="https://strangefruit.pl/intelligent-building.html">
+<meta property="og:image" content="https://strangefruit.pl/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -111,6 +121,8 @@
   .lead{font-size:17px; color:var(--sub);}
 
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  @media(max-width:640px){header.hero{padding:120px 16px 40px;} header.hero .inner{padding:32px 24px;} .wrap{padding-left:20px; padding-right:20px;}}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:12px;
     padding:20px 22px;
@@ -188,8 +200,10 @@
   .hl-ring.pulse{animation:hl-pulse 1.5s ease-out 2}
   @keyframes hl-pulse{from{opacity:.55; transform:scale(1)} to{opacity:0; transform:scale(3.4)}}
 </style>
+<style>.skip-link{position:absolute;left:16px;top:-80px;z-index:10000;background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:8px;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}#content:focus{outline:none}</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <nav class="site-nav">
   <a href="index.html"><img class="brand-logo" src="logo.png" alt="Strangefruit"></a>
@@ -200,7 +214,7 @@
   </div>
 </nav>
 
-<div class="page-wrap">
+<div class="page-wrap" id="content" tabindex="-1">
 
 <header class="hero">
   <div class="inner">
@@ -249,7 +263,7 @@
   <p class="lead">Create a fully integrated and automated intelligent building system that allows users to manage the building, modules and rooms. The previous building had no automated solution and didn't use any other systems &mdash; all activities related to research were performed on paper, tracked manually.</p>
 
   <h3>Users</h3>
-  <p>People not related to IT &mdash; scientists, animal care takers, building managers, husbandry supervisors &mdash; who are familiar only with regular IT software like Word, Excel, Google Drive and email. Often people in older age.</p>
+  <p>People not related to IT &mdash; scientists, animal care takers, building managers, husbandry supervisors &mdash; who are familiar only with everyday software like Word, Excel, Google Drive and email. Many users were older and rarely used software beyond Office.</p>
 
   <figure>
     <img src="images/carbonmade/web/carbonmade-intel-01.jpg" alt="Annotated requirements documentation with handwritten review notes">

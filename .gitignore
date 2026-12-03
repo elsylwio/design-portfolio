@@ -9,3 +9,5 @@ pay-per-use-prototype/
 
 # unused originals and old drafts, kept locally only
 _archive/
+.capy_path.txt
+_backup-*/

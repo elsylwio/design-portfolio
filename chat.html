@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat Redesign Case Study</title>
+<title>Chat redesign · OLX case study</title>
+<meta name="description" content="One chat across web, iOS and Android, plus an A/B test of a popup chat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chat redesign · OLX case study">
+<meta property="og:description" content="One chat across web, iOS and Android, plus an A/B test of a popup chat.">
+<meta property="og:url" content="https://strangefruit.pl/chat.html">
+<meta property="og:image" content="https://strangefruit.pl/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,6 +68,8 @@
   /* intro: what changed */
   .changes{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
   @media(max-width:1000px){.changes{grid-template-columns:repeat(2,1fr);}}
+  .changes.summary-3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.changes.summary-3{grid-template-columns:1fr;}}
   .change{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px;}
   .change .k{font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#8a7d74; margin-bottom:8px;}
   .change p{margin:0; font-size:14px; color:#33334a; line-height:1.55;}
@@ -149,6 +160,9 @@
   .steps li:not(.on)::after{display:none;}
   .steps li.on{opacity:1; color:var(--ink); background:var(--card); border-left-color:var(--ink); box-shadow:0 10px 26px -18px rgba(26,26,46,.4);}
   .steps li:hover{opacity:1;}
+  .morph-toggle{margin-top:14px; display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; border:1px solid #d9d0c8; background:#fff; color:#33334a; font:500 12px/1.2 inherit; font-family:inherit; cursor:pointer;}
+  .morph-toggle:hover{border-color:#8a7d74;}
+  .morph-toggle:focus-visible, .steps li:focus-visible{outline:2px solid #1A1A1A; outline-offset:3px;}
   .scroll-hint{margin-top:14px; font-size:11.5px; color:#8a7d74; display:flex; align-items:center; gap:8px;}
   .scroll-hint::before{content:""; width:22px; height:1.5px; background:currentColor; opacity:.6;}
 
@@ -223,8 +237,10 @@
   .hl-ring.pulse{animation:hl-pulse 1.5s ease-out 2}
   @keyframes hl-pulse{from{opacity:.55; transform:scale(1)} to{opacity:0; transform:scale(3.4)}}
 </style>
+<style>.skip-link{position:absolute;left:16px;top:-80px;z-index:10000;background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:8px;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}#content:focus{outline:none}</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <nav class="site-nav">
   <a href="index.html"><img class="brand-logo" src="logo.png" alt="Strangefruit"></a>
@@ -235,16 +251,17 @@
   </div>
 </nav>
 
-<div class="page-wrap">
+<div class="page-wrap" id="content" tabindex="-1">
 
 <header class="hero">
   <div class="inner">
     <h1>Chat: redesigning how OLX buyers and sellers <em>talk to each other</em></h1>
-    <p class="dek">I redesigned the entire chat experience on desktop and in the Android app, from the inbox to attachments and the archive. Scroll through each part to watch the old screens turn into the new ones.</p>
+    <p class="dek">I redesigned the entire chat experience on the web and in the iOS and Android apps, from the inbox to attachments and the archive. Scroll through each part to watch the old screens turn into the new ones.</p>
     <div class="meta-row">
+      <div class="meta-item"><b>Role</b>Senior Product Designer, sole designer</div>
       <div class="meta-item"><b>Company</b>OLX</div>
       <div class="meta-item"><b>Scope</b>End-to-end chat redesign</div>
-      <div class="meta-item"><b>Platform</b>Desktop, mWeb and mobile apps</div>
+      <div class="meta-item"><b>Platform</b>Web, iOS and Android</div>
     </div>
     <svg class="hero-line" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path id="hero-line-glow" d="M6 60 C 30 20, 50 20, 70 60 S 110 100, 130 60 S 170 20, 190 60 C 206 94, 250 130, 284 100 C 312 76, 290 40, 264 56 C 236 74, 280 140, 354 120" transform="translate(4 7)"
@@ -262,6 +279,14 @@
 
 <div class="wrap">
 
+<section id="summary">
+  <div class="changes summary-3">
+    <div class="change reveal" style="--i:0"><div class="k">The problem</div><p>The old chat worked like email. Messages sat in a long table, every reply meant opening a separate page, and photos arrived as file names to download.</p></div>
+    <div class="change reveal" style="--i:1"><div class="k">What I did</div><p>Redesigned the whole chat on web, iOS and Android: one split view for the inbox and the conversation, photos and locations inside the chat, and Bin in place of the archive table. Then tested a popup chat in a live A/B test.</p></div>
+    <div class="change reveal" style="--i:2"><div class="k">The result</div><p>The popup chat improved both success metrics: more meaningful conversations (3+ messages) and faster replies. <a href="#experiment">See the experiment</a></p></div>
+  </div>
+</section>
+
 <section id="overview">
   <div class="sec-head reveal">
     <h2><span class="num">Overview</span>From a message table to a real conversation</h2>
@@ -271,7 +296,7 @@
     <div class="change reveal" style="--i:0"><div class="k">01 &middot; Inbox</div><p>The inbox table and the conversation page became one split view.</p></div>
     <div class="change reveal" style="--i:1"><div class="k">02 &middot; Photos &amp; location</div><p>Photos and locations appear inside the chat, not as file names.</p></div>
     <div class="change reveal" style="--i:2"><div class="k">03 &middot; Archive</div><p>The archive table became Bin, inside the same split view as the rest of the chat.</p></div>
-    <div class="change reveal" style="--i:3"><div class="k">04 &middot; Android app</div><p>The app got the same chat: a cleaner inbox, the ad on top, and photos and maps in the conversation.</p></div>
+    <div class="change reveal" style="--i:3"><div class="k">04 &middot; Mobile apps</div><p>The iOS and Android apps got the same chat: a cleaner inbox, the ad on top, and photos and maps in the conversation.</p></div>
   </div>
 </section>
 
@@ -363,11 +388,11 @@
   </div>
 </section>
 
-<!-- 04 — Android app -->
+<!-- 04 — Mobile apps -->
 <section id="android">
   <div class="sec-head reveal">
-    <h2><span class="num">04 &middot; Android app</span>The same chat, rebuilt for the Android app</h2>
-    <p>The app got the redesign too. Each pair of phones shows the old screens turning into the new ones.</p>
+    <h2><span class="num">04 &middot; Mobile apps</span>The same chat, rebuilt for the iOS and Android apps</h2>
+    <p>The iOS and Android apps got the redesign too. Each pair of phones shows the old Android screens turning into the new ones.</p>
   </div>
   <div class="morph-track" data-morph>
     <div class="morph-sticky">
@@ -414,6 +439,20 @@
         <div class="scroll-hint">Plays automatically &middot; click a step to jump</div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 05 — Experiment -->
+<section id="experiment">
+  <div class="sec-head reveal">
+    <h2><span class="num">05 &middot; Experiment</span>A/B testing a popup chat on the marketplace</h2>
+    <p>Chat had a lot of traffic, so we could test changes live and get clear answers quickly.</p>
+  </div>
+  <div class="changes">
+    <div class="change reveal" style="--i:0"><div class="k">The idea</div><p>A small chat window, like Facebook's, that opens on top of the listing, so buyers can talk to a seller without leaving the page.</p></div>
+    <div class="change reveal" style="--i:1"><div class="k">Hypothesis</div><p>If buyers can chat without leaving the listing, more conversations become meaningful and sellers reply faster, because there is less friction.</p></div>
+    <div class="change reveal" style="--i:2"><div class="k">How we measured</div><p>A/B test in Laquesis, OLX's experimentation tool. We tracked the success metrics in Triton: meaningful conversations (at least 3 messages exchanged) and time to reply.</p></div>
+    <div class="change reveal" style="--i:3"><div class="k">Result</div><p>The popup chat improved both metrics: more meaningful conversations and faster replies.</p></div>
   </div>
 </section>
 
@@ -497,7 +536,7 @@
 
     function tick(now){
       morphs.forEach(function(m){
-        var running = m.visible && !m.hovered && !reduced.matches;
+        var running = m.visible && !m.hovered && !m.paused && !reduced.matches;
         if (!running){ m.last = null; return; }
         // shift the start time by however long we were paused, so the timer resumes instead of jumping
         if (m.t0 === null) m.t0 = now;
@@ -523,7 +562,29 @@
       pane.addEventListener('mouseleave', function(){ m.hovered = false; });
       m.steps.forEach(function(li, i){
         li.addEventListener('click', function(){ show(m, i); m.phase = 'hold'; m.t0 = null; m.last = null; });
+        // keyboard: steps act as buttons
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('role', 'button');
+        li.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); li.click(); }
+        });
       });
+      // a visible pause / play control, so the motion can be stopped without a mouse (WCAG 2.2.2)
+      var hint = m.el.querySelector('.scroll-hint');
+      if (hint){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'morph-toggle';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'Pause';
+        btn.addEventListener('click', function(){
+          m.paused = !m.paused;
+          btn.textContent = m.paused ? 'Play' : 'Pause';
+          btn.setAttribute('aria-pressed', String(m.paused));
+        });
+        m.toggle = btn;
+        hint.parentNode.insertBefore(btn, hint);
+      }
       // each window or phone opens whichever screen it is showing in the lightbox
       m.screens.forEach(function(sc){
         sc.el.addEventListener('click', function(){
@@ -548,8 +609,9 @@
 
     function hints(){
       [].forEach.call(document.querySelectorAll('.scroll-hint'), function(h){
-        h.textContent = reduced.matches ? 'Select a step to compare' : 'Plays automatically \u00b7 hover to pause';
+        h.textContent = reduced.matches ? 'Select a step to compare' : 'Plays automatically \u00b7 hover or press Pause to stop';
       });
+      morphs.forEach(function(m){ if (m.toggle) m.toggle.style.display = reduced.matches ? 'none' : ''; });
     }
     hints();
     if (reduced.addEventListener) reduced.addEventListener('change', hints);

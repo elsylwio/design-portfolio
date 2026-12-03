@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Ratings & Reviews 2.0 – OLX case study</title>
-<meta name="description" content="How OLX rebuilt its buyer–seller ratings: research, three tested concepts, the evidence-led switch from thumbs to stars, and a phased rollout across Poland, Romania and Ukraine.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ratings &amp; Reviews 2.0 · OLX case study</title>
+<meta name="description" content="Transactional star ratings, live in 3 markets. 3.6M ratings in 7 months, 155% of forecast.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ratings &amp; Reviews 2.0 · OLX case study">
+<meta property="og:description" content="Transactional star ratings, live in 3 markets. 3.6M ratings in 7 months, 155% of forecast.">
+<meta property="og:url" content="https://strangefruit.pl/ratings-and-reviews.html">
+<meta property="og:image" content="https://strangefruit.pl/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -306,8 +315,10 @@
   .hl-ring.pulse{animation:hl-pulse 1.5s ease-out 2}
   @keyframes hl-pulse{from{opacity:.55; transform:scale(1)} to{opacity:0; transform:scale(3.4)}}
 </style>
+<style>.skip-link{position:absolute;left:16px;top:-80px;z-index:10000;background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:8px;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}#content:focus{outline:none}</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <nav class="site-nav">
   <a href="index.html"><img class="brand-logo" src="logo.png" alt="Strangefruit"></a>
@@ -318,15 +329,15 @@
   </div>
 </nav>
 
-<div class="page-wrap">
+<div class="page-wrap" id="content" tabindex="-1">
 
 <header class="hero">
   <div class="inner">
     <h1 class="hero-title">Ratings &amp; Reviews 2.0: rebuilding <em>trust between buyers and sellers</em> on OLX</h1>
     <p class="dek">The old rating system was barely used and hard to trust. We replaced it with a transparent star rating tied to each confirmed transaction, now live in Poland, Romania and Ukraine.</p>
     <div class="meta-row">
-      <div class="meta-item"><b>Role</b>Product Designer</div>
-      <div class="meta-item"><b>Team</b>Product Manager · Product Designer · Researcher · Product Analyst · Engineering · QA · GTM · Legal</div>
+      <div class="meta-item"><b>Role</b>Senior Product Designer</div>
+      <div class="meta-item"><b>Team</b>Product Manager · Researcher · Product Analyst · Engineering · QA · GTM · Legal</div>
       <div class="meta-item"><b>Markets</b>Poland · Romania · Ukraine</div>
     </div>
     <svg class="hero-line" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -378,7 +389,7 @@
     </div>
     <div class="card">
       <h4>The key decision</h4>
-      <p>We expected a low-effort thumbs up/down to win. Testing showed users trusted stars more, so we changed course and shipped stars with optional tags.</p>
+      <p>We expected a low-effort thumbs up/down to win. In tests with 17 users neither option clearly won on ease of use, but people wanted the wider range of a star scale, so we changed course and shipped stars with optional tags.</p>
     </div>
     <div class="card">
       <h4>What I did</h4>
@@ -395,6 +406,11 @@
       <h4>The result</h4>
       <p>Live in 3 markets in about 6 months, with 3.6M ratings in Poland and Romania by the end of 2024, well ahead of forecast. Ads from sellers with a score converted up to 37% better to delivery.</p>
     </div>
+  </div>
+  <div class="outcome-grid">
+    <div class="card"><div class="stat">3.6M</div><div class="label">ratings in Poland and Romania in 7 months</div></div>
+    <div class="card"><div class="stat">155%</div><div class="label">of the ratings forecast in Poland</div></div>
+    <div class="card"><div class="stat">+37%</div><div class="label">delivery click conversion on ads with a score (Women's Clothes, Phones)</div></div>
   </div>
 </section>
 
@@ -423,42 +439,15 @@
     </div>
   </div>
 
-  <h3>The core problems, from both sides</h3>
-  <p>Research surfaced parallel frustrations for buyers and sellers, and mapped what each stage of the flow felt like, plus what the new system needed to fix.</p>
+  <h3>The core problems, for buyers, sellers and CS</h3>
+  <p>Research surfaced parallel frustrations on both sides of a rating, and for the CS team moderating them.</p>
   <div class="table-scroll"><table>
-    <tr><th>Pain point</th><th>As a buyer</th><th>As a seller</th><th>Fix in the new system</th></tr>
-    <tr>
-      <td>Understanding what a rating means</td>
-      <td>Couldn't tell what "good" vs "excellent" actually represented</td>
-      <td>Same confusion; hard to explain the scoring logic to a buyer</td>
-      <td>Simplify the rating calculation and make it transparent on both profiles</td>
-    </tr>
-    <tr>
-      <td>Trust in the number</td>
-      <td>Didn't trust old/removed ratings still influencing a score</td>
-      <td>Wanted a fair chance to be re-evaluated, without legacy scores dragging them down</td>
-      <td>Clear separation of legacy ratings vs. new transactional ratings</td>
-    </tr>
-    <tr>
-      <td>Ability to act on a bad experience</td>
-      <td>No easy way to flag or dispute an unfair review</td>
-      <td>No visibility into why a rating was low, or a route to contest it</td>
-      <td>Moderation flow with CS review, rejection reasoning, and audit trail</td>
-    </tr>
-    <tr>
-      <td>Effort to leave feedback</td>
-      <td>Rating felt like an extra, unrewarded step</td>
-      <td>Wanted more, higher-quality ratings, not just more friction</td>
-      <td>A quick flow (one star grade + optional tags), prompted right after a confirmed transaction</td>
-    </tr>
-  </table></div>
-
-  <h3>CS agent & moderator perspective</h3>
-  <div class="table-scroll"><table>
-    <tr><th></th><th>As a CS agent / moderator</th><th>The fix in the new system</th></tr>
-    <tr><td>Reviewing disputes</td><td>Manual and time-consuming; no clear moderation flag</td><td>Ratings flagged automatically before reaching a moderator's queue</td></tr>
-    <tr><td>Deleting a rating</td><td>No standardized process; unclear rules on when a rating should come down</td><td>Defined moderation rules, statistics, and a clear rejection-reason workflow</td></tr>
-    <tr><td>Understanding rating history</td><td>Hard to see a transaction's full context</td><td>Background info shown alongside every rating pending review</td></tr>
+    <tr><th>Who</th><th>The problem</th><th>Fix in the new system</th></tr>
+    <tr><td>Buyers and sellers</td><td>Couldn't tell what "good" or "excellent" meant, or how the score was calculated</td><td>A simpler, transparent calculation on both profiles</td></tr>
+    <tr><td>Buyers and sellers</td><td>Old and removed ratings still shaped the score</td><td>Legacy ratings kept separate from new transactional ones</td></tr>
+    <tr><td>Buyers and sellers</td><td>No way to dispute an unfair rating or see why it was low</td><td>Moderation flow with CS review, rejection reasons and an audit trail</td></tr>
+    <tr><td>Buyers</td><td>Rating felt like an extra, unrewarded step</td><td>One star grade plus optional tags, prompted right after a confirmed transaction</td></tr>
+    <tr><td>CS moderators</td><td>Manual disputes, no clear rules for removing a rating, no transaction context</td><td>Automatic flags, defined moderation rules, and context shown with every rating under review</td></tr>
   </table></div>
 
   <h3>Business scope and quality signals</h3>
@@ -583,28 +572,11 @@
 
   <h3>Design jams with stakeholders</h3>
   <p>All three versions went to two groups in parallel: the strategic team responsible for ratings, and the product design team in a design jam (about 10 designers and design leads). <b>The two groups disagreed</b>: the strategy team preferred the simplicity of V1, while designers preferred V3.</p>
-  <div class="table-scroll"><table>
-    <tr><th>Version</th><th>Strategy team feedback</th><th>Product Design Team feedback</th></tr>
-    <tr>
-      <td><b>V1, Thumbs up/down + tags</b></td>
-      <td>Most-liked solution; tags should be optional; concerned about how ratings are represented on the profile; profile IA needs rework; show a summary of tags on the ratings-detail page</td>
-      <td>Second-most-liked; few comments; keep tags optional and mandatory only for negative ratings; liked the simplicity</td>
-    </tr>
-    <tr>
-      <td><b>V2, Thumbs up/down + stars</b></td>
-      <td>Second-most-liked; stars could be a good replacement for open-text ratings</td>
-      <td>Confusing to mix stars with thumbs; hard to describe how it adds value; concern about the amount of grading shown</td>
-    </tr>
-    <tr>
-      <td><b>V3, Stars + tags</b></td>
-      <td>Too many grades to choose from; added complexity; stars felt more "product" than the rest of the model</td>
-      <td>Most-liked by designers despite complexity; calculation logic still needs simplifying; profile felt information-overloaded; breakdown score should live in the ratings tab, matching a familiar, well-known rating pattern users adjust to quickly</td>
-    </tr>
-  </table></div>
+  <p>The strategy team liked V1's simplicity but worried about how thumbs would look on the profile. Designers preferred V3 but found its profile overloaded. Both groups found V2, which mixed stars and thumbs, confusing.</p>
   <p><b>Outcome:</b> V2 was dropped, and V1 and V3 went into usability testing so users could break the tie.</p>
 
   <h3>Usability testing</h3>
-  <p>Moderated usability tests settled the tie. <b>Users preferred V3 (stars + tags)</b>: they found it more accurate, easier to understand and more eye-catching, despite the extra complexity designers had worried about. The sessions also changed the details:</p>
+  <p>Moderated usability tests with 17 users didn't produce a clear winner on ease of use. But <b>people wanted a wider range than thumbs up or down</b>: they found stars more accurate and more eye-catching, despite the extra complexity designers had worried about. The sessions also changed the details:</p>
   <div class="table-scroll"><table class="change-table">
     <tr><th>What we heard</th><th>What we changed</th></tr>
     <tr><td>Some tags felt "rude" or "too infantile," and users couldn't tell whether a tag described the seller, the item or the delivery</td><td>Rewrote tags around concrete, observable things (e.g. "Item as described," "Secure packaging," "Quick to send") and kept the set short</td></tr>
@@ -617,13 +589,7 @@
   <p>The design then went through one more round after legal review.</p>
 
   <h3>The final call: stars over thumbs</h3>
-  <p>The grading model came down to <b>thumbs up/down</b> vs a <b>star scale</b>, both with tags. Based on the test sessions, we chose <b>stars</b> for four reasons:</p>
-  <ul>
-    <li><b>Granularity & transparency</b>: stars let buyers express a nuanced opinion and give sellers a clearer view of what drove their score.</li>
-    <li><b>Familiarity & simplicity</b>: the star pattern is instantly recognizable, so users adopted it with little friction despite the added granularity.</li>
-    <li><b>Objective & quantifiable</b>: a numeric scale is easier to interpret and aggregate into a score.</li>
-    <li><b>Impactful & fair</b>: each rating meaningfully moves the score, keeping the signal honest for both sides.</li>
-  </ul>
+  <p>The grading model came down to <b>thumbs up/down</b> vs a <b>star scale</b>, both with tags. We chose <b>stars</b> because they let buyers give a more nuanced opinion, show sellers what drove their score, are instantly familiar, and add up into a fair score.</p>
   <div class="callout"><b>The turning point:</b> the low-effort model looked right on paper, and our own hypothesis backed it. Testing didn't prove it: users were comfortable with both options, so we chose stars for the more nuanced and familiar rating they give, even at a little extra effort.</div>
   <p>We decided on the final tag set based on card sorting research. The tags that shipped:</p>
   <div style="margin:12px 0 4px;">
