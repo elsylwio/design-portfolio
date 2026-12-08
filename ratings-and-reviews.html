@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ratings &amp; Reviews 2.0 · OLX case study</title>
-<meta name="description" content="Transactional star ratings, live in 3 markets. 3.6M ratings in 7 months, 155% of forecast.">
+<meta name="description" content="Transactional star ratings, live in 3 markets. 4.8M+ ratings in 10 months, 155% of forecast in Poland.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ratings &amp; Reviews 2.0 · OLX case study">
-<meta property="og:description" content="Transactional star ratings, live in 3 markets. 3.6M ratings in 7 months, 155% of forecast.">
+<meta property="og:description" content="Transactional star ratings, live in 3 markets. 4.8M+ ratings in 10 months, 155% of forecast in Poland.">
 <meta property="og:url" content="https://strangefruit.pl/ratings-and-reviews.html">
 <meta property="og:image" content="https://strangefruit.pl/images/share.png">
 <meta property="og:image:width" content="1200">
@@ -404,11 +404,11 @@
     </div>
     <div class="card">
       <h4>The result</h4>
-      <p>Live in 3 markets in about 6 months, with 3.6M ratings in Poland and Romania by the end of 2024, well ahead of forecast. Ads from sellers with a score converted up to 37% better to delivery.</p>
+      <p>Live in 3 markets in about 6 months, with more than 4.8M ratings across Poland, Romania and Ukraine by March 2025, well ahead of forecast. Ads from sellers with a score converted up to 37% better to delivery.</p>
     </div>
   </div>
   <div class="outcome-grid">
-    <div class="card"><div class="stat">3.6M</div><div class="label">ratings in Poland and Romania in 7 months</div></div>
+    <div class="card"><div class="stat">4.8M+</div><div class="label">ratings across 3 markets, June 2024 to March 2025</div></div>
     <div class="card"><div class="stat">155%</div><div class="label">of the ratings forecast in Poland</div></div>
     <div class="card"><div class="stat">+37%</div><div class="label">delivery click conversion on ads with a score (Women's Clothes, Phones)</div></div>
   </div>
@@ -490,6 +490,8 @@
   </ul>
   <p>An impact analysis of removing old ratings found: 49% of users had no active rating left after removal, and 17% had fewer than 5 ratings. So instead of a hard cutover, we kept legacy ratings visible as separately labelled context and rolled out one market at a time.</p>
   <div class="callout"><b>The collection problem, quantified:</b> in the legacy system, 60% of buyers (1.85M) had given only <b>one</b> valid rating, and only 2.2% (68K) had given more than 10. Rating activity was highly concentrated and thin overall, evidence that the old flow wasn't generating enough signal to build trustworthy scores.</div>
+
+  <div class="callout"><b>The legacy baseline:</b> across 7 OLX markets, the old system collected 9.1M ratings between February 2022 and early 2023, just 2.6 per seller on average. 87.2% of them were valid, but negative ratings were twice as likely to be invalid as positive ones (23% vs 11%), and only 36% came with a comment. These numbers became our baseline for the share of valid ratings and for the moderation load.</div>
 
   <h3>Brainstorming & ideation</h3>
   <p>Using HMW prompts, Crazy 8s and a mini design sprint with MoSCoW prioritization, we explored a wide concept space before converging:</p>
@@ -684,35 +686,35 @@
 
 <section id="outcomes">
   <div class="section-label">Outcomes</div>
-  <h2 class="section-title">3.6M ratings in seven months, well ahead of forecast</h2>
-  <p>Ratings &amp; Reviews 2.0 shipped market by market: <b>Poland (3 Jun 2024)</b>, <b>Romania (12 Aug 2024)</b>, and <b>Ukraine (16 Dec 2024)</b>. Rolling out one market at a time let us monitor and adjust before going wider.</p>
+  <h2 class="section-title">4.8M+ ratings in three markets, well ahead of forecast</h2>
+  <p>Ratings &amp; Reviews 2.0 shipped market by market: <b>Poland (3 Jun 2024)</b>, <b>Romania (12 Aug 2024)</b>, and <b>Ukraine (16 Dec 2024)</b>. Rolling out one market at a time let us monitor and adjust before going wider. Ukraine picked up especially fast, with 11K ratings in its first four days.</p>
 
   <div class="outcome-grid">
     <div class="card">
-      <div class="stat">3.6M</div>
-      <div class="label">ratings in Poland and Romania from June to December 2024</div>
+      <div class="stat">4.8M+</div>
+      <div class="label">ratings across 3 markets: 3.3M in Poland and 0.3M in Romania (Jun–Dec 2024), 1.27M in Ukraine (Dec 2024–Mar 2025)</div>
     </div>
     <div class="card">
       <div class="stat">155%</div>
       <div class="label">of the ratings forecast in Poland, July to December 2024</div>
     </div>
     <div class="card">
-      <div class="stat">571K</div>
-      <div class="label">sellers in Poland received a rating in December 2024 alone</div>
+      <div class="stat">2.3×</div>
+      <div class="label">more sellers rated than forecast in Poland, with 571K in December 2024 alone</div>
     </div>
   </div>
 
-  <p>There is no clean before/after comparison of scores: the old system calculated them with a different algorithm. Instead, we tracked the new system against two forecasts, one based on how the old system performed and one based on the new system's first month in Poland. Actual numbers beat both. In Poland, monthly ratings grew from 242K in June to 642K in December, several times what the old system's performance predicted.</p>
+  <p>There is no clean before/after comparison of scores: the old system calculated them with a different algorithm. Instead, we tracked the new system against two forecasts, one based on how the old system performed and one based on the new system's first month in Poland. Actual numbers beat both. In Poland, monthly ratings grew 2.65× from 242K in June to 642K in December, and sellers rated each month grew from 225K to 571K. That is roughly 5–6 times more ratings, and 8–10 times more rated sellers, than the old system's performance predicted.</p>
 
   <div class="table-scroll"><table>
     <tr><th>Market</th><th>Ratings given vs forecast</th><th>Sellers rated vs forecast</th></tr>
-    <tr><td><b>Poland</b> (Jul–Dec 2024)</td><td>129–204%</td><td>196–300%</td></tr>
-    <tr><td><b>Romania</b> (Sep–Dec 2024)</td><td>69–104%, on forecast from October</td><td>155–238%</td></tr>
-    <tr><td><b>Ukraine</b> (Dec 2024–Mar 2025)</td><td>103–151%</td><td>202–297%</td></tr>
+    <tr><td><b>Poland</b> (Jul–Dec 2024)</td><td><b>155%</b> (129–204% by month)</td><td><b>233%</b> (196–300% by month)</td></tr>
+    <tr><td><b>Romania</b> (Sep–Dec 2024)</td><td><b>92%</b> (69–104% by month, on forecast from October)</td><td><b>207%</b> (155–238% by month)</td></tr>
+    <tr><td><b>Ukraine</b> (Dec 2024–Mar 2025)</td><td><b>130%</b> (103–151% by month)</td><td><b>255%</b> (202–297% by month)</td></tr>
   </table></div>
-  <p style="font-size:13px;color:var(--sub);margin-top:-4px">Forecast based on the new system's performance in Poland in June 2024. Romania's first, partial month (August) is left out.</p>
+  <p style="font-size:13px;color:var(--sub);margin-top:-4px">Forecast based on the new system's performance in Poland in June 2024. Totals cover the whole period, with the monthly range in brackets. Romania's first, partial month (August) is left out.</p>
 
-  <p>The number of sellers who received a rating ran even further ahead of forecast than the number of ratings. Ratings were spread across many more sellers than expected, which is exactly what score coverage needs: more sellers with a score buyers can use.</p>
+  <p>The number of sellers who received a rating ran even further ahead of forecast than the number of ratings. In Poland alone, buyers left about 1.08M more ratings than forecast, and they were spread across many more sellers than expected, which is exactly what score coverage needs: more sellers with a score buyers can use.</p>
 
   <h3>Impact on buying</h3>
   <p>The new system picked up fast: it passed <b>1M ratings on 19 August 2024</b>, just 1.5 months after launch in Poland. With that volume, our analysts could start answering the question that mattered most: do scores change how buyers behave?</p>
