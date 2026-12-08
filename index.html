@@ -93,7 +93,9 @@
     display:flex; flex-direction:column; justify-content:center; align-items:center;
     text-align:center; padding:110px 6vw 0; z-index:2;
     transform:translateY(-50px);
+    pointer-events:none; /* let hovers reach the capybara underneath */
   }
+  .intro > *{pointer-events:auto}
   @media(max-width:720px){
     .intro{bottom:42%; padding:100px 6vw 0; transform:none}
   }
