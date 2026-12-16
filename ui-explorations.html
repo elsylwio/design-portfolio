@@ -112,8 +112,8 @@
     display:block; width:100%; height:auto; will-change:transform;
     transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
-  .tile:hover .poster-screen img,.tile:focus-within .poster-screen img{
-    transform:translateY(calc(100cqh - 100%));
+  .tile:hover .poster-screen img,.tile:focus-within .poster-screen img,.tile.play .poster-screen img{
+    transform:translateY(min(0px, calc(100cqh - 100%)));
     transition:transform 9s linear;
   }
 
@@ -137,12 +137,16 @@
     display:block; width:100%; height:auto; will-change:transform;
     transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
-  .tile:hover .window-screen img,.tile:focus-within .window-screen img{
-    transform:translateY(calc(100cqh - 100%));
+  .tile:hover .window-screen img,.tile:focus-within .window-screen img,.tile.play .window-screen img{
+    transform:translateY(min(0px, calc(100cqh - 100%)));
     transition:transform 7s linear;
   }
 
+  /* touch: hold on the top for a moment before scrolling */
+  .tile.play .poster-screen img,.tile.play .window-screen img{transition-delay:1s;}
+
   @media (prefers-reduced-motion: reduce){
+    .tile.play .poster-screen img,.tile.play .window-screen img,
     .tile:hover .poster-screen img,.tile:focus-within .poster-screen img,
     .tile:hover .window-screen img,.tile:focus-within .window-screen img{transform:none; transition:none;}
     .tile:hover .pane,.tile:focus-within .pane{transform:none;}
@@ -555,5 +559,24 @@
   })();
 </script>
 
+<script>
+  // touch screens can't hover: scroll each preview from the top while its card is in view
+  (function(){
+    if (!window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.tile').forEach(function(card){
+      var frame = card.querySelector('.pane'), img = frame && frame.querySelector('img');
+      if (!img) return;
+      var visible = false;
+      function sync(){ card.classList.toggle('play', visible && img.complete && img.naturalHeight > 0); }
+      img.addEventListener('load', sync);
+      new IntersectionObserver(function(entries){
+        var e = entries[entries.length - 1];
+        if (e.intersectionRatio >= .75) visible = true;
+        else if (!e.isIntersecting) visible = false;
+        sync();
+      }, {threshold: [0, .75]}).observe(frame);
+    });
+  })();
+</script>
 </body>
 </html>

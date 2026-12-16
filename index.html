@@ -216,6 +216,7 @@
     mix-blend-mode:multiply;
     will-change:transform;
   }
+  @media (hover:none){#cursor{display:none}}
   #cursor.grow{width:36px; height:36px; opacity:.5;}
 
   .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
@@ -307,7 +308,7 @@
   .phone-island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:28%;height:20px;border-radius:20px;background:var(--ink);z-index:2;pointer-events:none}
   .card-img.phone img{width:100%;margin:0;filter:none;will-change:transform;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
   /* scroll time per card: long screens keep 9s, shorter ones set --scroll-dur so they move at a similar pace */
-  .project:hover .card-img.phone img,.project:focus-visible .card-img.phone img{transform:translateY(calc(100cqh - 100%));transition:transform var(--scroll-dur,9s) linear}
+  .project:hover .card-img.phone img,.project:focus-visible .card-img.phone img,.project.play .card-img.phone img{transform:translateY(min(0px, calc(100cqh - 100%)));transition:transform var(--scroll-dur,9s) linear}
   /* tablet project: same CSS frame language as the phone, landscape */
   .card-img.tablet{padding:0;align-items:center}
   .tablet-frame{
@@ -338,7 +339,9 @@
   .window-bar .url{margin-left:10px;flex:1;height:14px;background:#fff;border:1px solid #e3e3ea;border-radius:7px;max-width:260px}
   .window-screen{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:size;background:#fff}
   .card-img.browser img{width:100%;margin:0;filter:none;will-change:transform;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-  .project:hover .card-img.browser img,.project:focus-visible .card-img.browser img{transform:translateY(calc(100cqh - 100%));transition:transform 7s linear}
+  .project:hover .card-img.browser img,.project:focus-visible .card-img.browser img,.project.play .card-img.browser img{transform:translateY(min(0px, calc(100cqh - 100%)));transition:transform 7s linear}
+  /* touch: hold on the top for a moment before scrolling */
+  .project.play .card-img.phone img,.project.play .card-img.browser img{transition-delay:1s}
   .card-img.empty{align-items:center}
   .card-img.empty .soon{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--muted);letter-spacing:-.01em}
   .card-hint{
@@ -359,6 +362,7 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{opacity:1;transform:none;transition:none}
     .project:hover .card-img,.project:hover .card-img img,.project:focus-visible .card-img,.project:focus-visible .card-img img{transform:none;transition:none}
+    .project.play .card-img.phone img,.project.play .card-img.browser img{transform:none;transition:none}
   }
   .card-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .chip{font-size:11.5px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);letter-spacing:.01em}
@@ -485,21 +489,7 @@
     </div>
     <div class="projects">
 
-      <a class="project t-blush reveal" style="--i:0" href="ratings-and-reviews.html">
-        <div class="card-img phone">
-          <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen" style="--scroll-dur:7.3s"><img src="images/ratings-received.webp" alt="Ratings and Reviews: Ratings received screen with score, buyer feedback and individual ratings"></div></div>
-          <span class="card-hint">Read case study</span>
-        </div>
-        <div class="card-meta">
-          <div>
-            <h3>Ratings and Reviews</h3>
-            <p>Owned the design of OLX's new transactional ratings, live in 3 markets. 4.8M+ ratings in 3 markets, 155% of forecast in Poland.</p>
-          </div>
-          <span class="tag">Trust &middot; Marketplace</span>
-        </div>
-      </a>
-
-      <a class="project t-mauve reveal" style="--i:1" href="pay-per-use.html">
+      <a class="project t-mauve reveal" style="--i:0" href="pay-per-use.html">
         <div class="card-img phone">
           <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen"><img src="images/payperuse/Mobile-Choose package.png" alt="Pay Per Use: choose your package screen"></div></div>
           <span class="card-hint">Read case study</span>
@@ -510,6 +500,20 @@
             <p>Led the design of usage-based pricing for 5,882 OLX sellers. UMUX-Lite 85 against a target of 70, tested with 30 sellers.</p>
           </div>
           <span class="tag">Pricing &middot; Marketplace</span>
+        </div>
+      </a>
+
+      <a class="project t-blush reveal" style="--i:1" href="ratings-and-reviews.html">
+        <div class="card-img phone">
+          <div class="phone-frame"><div class="phone-island"></div><div class="phone-screen" style="--scroll-dur:7.3s"><img src="images/ratings-received.webp" alt="Ratings and Reviews: Ratings received screen with score, buyer feedback and individual ratings"></div></div>
+          <span class="card-hint">Read case study</span>
+        </div>
+        <div class="card-meta">
+          <div>
+            <h3>Ratings and Reviews</h3>
+            <p>Owned the design of OLX's new transactional ratings, live in 3 markets. 4.8M+ ratings in 3 markets, 155% of forecast in Poland.</p>
+          </div>
+          <span class="tag">Trust &middot; Marketplace</span>
         </div>
       </a>
       <a class="project t-sky reveal" style="--i:0" href="chat.html">
@@ -703,8 +707,9 @@
   // bubble auto-sizes to its text so longer copy still fits
   const BUBBLE_MIN_W = 63;
   let bubbleW = BUBBLE_MIN_W;
-  function bubbleD(W){
-    const cx = W/2;
+  let bubbleTail = null;                // tail position; null = centred
+  function bubbleD(W, tail){
+    const cx = tail == null ? W/2 : tail;
     return `M ${cx-1.5},32 L ${cx+4.5},24 L ${W-5},24 Q ${W},24 ${W},19 L ${W},5 `
          + `Q ${W},0 ${W-5},0 L 5,0 Q 0,0 0,5 L 0,19 Q 0,24 5,24 L ${cx-7.5},24 Z`;
   }
@@ -714,7 +719,7 @@
     try { w = Math.max(BUBBLE_MIN_W, Math.ceil(bubbleText.getBBox().width) + 20); } catch(e){}
     bubbleW = w;
     bubbleText.setAttribute('x', (w/2).toFixed(1));
-    bubblePath.setAttribute('d', bubbleD(w));
+    bubblePath.setAttribute('d', bubbleD(w, bubbleTail));
     // solid, fully-closed outline (no dash pattern = no hairline gap at the join)
     bubblePath.style.transition = 'none';
     bubblePath.style.strokeDasharray  = 'none';
@@ -726,14 +731,24 @@
     setTimeout(()=>{ setBubbleText(text); bubbleText.style.opacity='1'; }, 120);
   }
 
-  capyHit.addEventListener('mouseenter', ()=>{
+  function scratchStart(){
     paused = true;                        // capybara stops while you scratch
     swapBubble(HOVER_TEXTS[beat]);
-  });
-  capyHit.addEventListener('mouseleave', ()=>{
+  }
+  function scratchEnd(){
     paused = false;                       // and carries on walking
     swapBubble(LEAVE_TEXTS[beat]);
     beat = (beat + 1) % HOVER_TEXTS.length;   // last leave lands on "Scratch me!" → loops
+  }
+  capyHit.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') scratchStart(); });
+  capyHit.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && paused) scratchEnd(); });
+  // touch: one tap is one scratch, then it walks on by itself
+  let touched = false;
+  capyHit.addEventListener('pointerdown', e => { touched = e.pointerType === 'touch'; });
+  capyHit.addEventListener('click', ()=>{
+    if (!touched || paused) return;
+    scratchStart();
+    setTimeout(scratchEnd, 1800);
   });
 
   function drawBubble(){
@@ -766,6 +781,23 @@
     capyHit.style.height = wr.height + 'px';
   }
 
+  // park the bubble above the head
+  let headAt = [0,0];
+  function placeBubble(headX, headY){
+    headAt = [headX, headY];
+    if (IS_MOBILE_STAGE){
+      // scale the bubble so its text is about 12px on screen, and keep it inside the screen edges
+      const k = 12 / 9 * STAGE_W / stageEl.getBoundingClientRect().width;
+      const bx = Math.max(30, Math.min(headX - bubbleW*k/2, STAGE_W - 30 - bubbleW*k));
+      const tail = Math.round(Math.max(13, Math.min((headX - bx)/k, bubbleW - 11)));
+      if (tail !== bubbleTail){ bubbleTail = tail; bubblePath.setAttribute('d', bubbleD(bubbleW, tail)); }
+      bubble.setAttribute('transform',`translate(${(headX-tail*k).toFixed(1)},${(headY-32*k-10).toFixed(1)}) scale(${k.toFixed(3)})`);
+    } else {
+      if (bubbleTail !== null){ bubbleTail = null; bubblePath.setAttribute('d', bubbleD(bubbleW)); }
+      bubble.setAttribute('transform',`translate(${(headX-bubbleW/2).toFixed(1)},${(headY-38).toFixed(1)})`);
+    }
+  }
+
   function walk(){
 
     intro.classList.add('show');
@@ -774,7 +806,8 @@
     // enable hit div for hover
     capyHit.style.pointerEvents = 'all';
     const span  = STAGE_W + bodyW*1.6;
-    const speed = 46;                 // px/s (viewBox units) — calm
+    // viewBox units/s — calm. Phones draw the stage much smaller, so they need more units to visibly move
+    const speed = IS_MOBILE_STAGE ? 100 : 46;
     const startX = CENTER_X;
     let t0=null;
     let pauseOffset = 0;
@@ -785,6 +818,7 @@
         if(pauseStart===null) pauseStart=ts;
         // still update hit div so hover stays tracked
         syncHit();
+        if (IS_MOBILE_STAGE) placeBubble(...headAt);   // longer text: re-fit to the screen edges
         rafId=requestAnimationFrame(frame);
         return;
       }
@@ -799,7 +833,7 @@
       setWalker(x, BASE_Y+bob, WALK_S, rot, skew);
       const headX = x + bodyW * 0.32;
       const headY = BASE_Y + bob - 759 * WALK_S * 0.52;
-      bubble.setAttribute('transform',`translate(${(headX-bubbleW/2).toFixed(1)},${(headY-38).toFixed(1)})`);
+      placeBubble(headX, headY);
       syncHit();
       rafId=requestAnimationFrame(frame);
     }
@@ -826,7 +860,9 @@
     capy2.style.strokeDasharray='none'; capy2.style.strokeDashoffset=0;
     document.querySelector('.intro').classList.add('show');
   } else {
-    window.addEventListener('load', ()=> setTimeout(run, 150));
+    // start once the fonts are in (max 1s), rather than waiting for every image on the page
+    const fontsIn = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.race([fontsIn, new Promise(r => setTimeout(r, 1000))]).then(()=> setTimeout(run, 150));
   }
 </script>
 <div id="cursor"></div>
@@ -944,6 +980,25 @@
   } catch (e) {
     console.warn('Lenis failed to init, falling back to native scroll:', e);
   }
+</script>
+<script>
+  // touch screens can't hover: scroll each preview from the top while its card is in view
+  (function(){
+    if (!window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.project').forEach(function(card){
+      var frame = card.querySelector('.card-img'), img = frame && frame.querySelector('img');
+      if (!img) return;
+      var visible = false;
+      function sync(){ card.classList.toggle('play', visible && img.complete && img.naturalHeight > 0); }
+      img.addEventListener('load', sync);
+      new IntersectionObserver(function(entries){
+        var e = entries[entries.length - 1];
+        if (e.intersectionRatio >= .75) visible = true;
+        else if (!e.isIntersecting) visible = false;
+        sync();
+      }, {threshold: [0, .75]}).observe(frame);
+    });
+  })();
 </script>
 </body>
 </html>

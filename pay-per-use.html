@@ -414,18 +414,23 @@
   }
   .phone-screen img {
     display: block; width: 100%; height: auto; cursor: zoom-in;
-    animation: phone-scroll 24s ease-in-out infinite;
   }
-  .phone:nth-child(2) .phone-screen img { animation-duration: 20s; animation-delay: -5s; }
-  .phone:nth-child(3) .phone-screen img { animation-duration: 16s; animation-delay: -9s; }
-  .phone:hover .phone-screen img { animation-play-state: paused; }
+  /* .play is added by JS when the phone is in view; on mobile it always starts from the top */
+  .phone-screen.play img { animation: phone-scroll 24s ease-in-out infinite; }
+  .phone:nth-child(2) .phone-screen.play img { animation-duration: 20s; }
+  .phone:nth-child(3) .phone-screen.play img { animation-duration: 16s; }
+  @media (min-width: 681px) { /* side by side: stagger the three phones */
+    .phone:nth-child(2) .phone-screen.play img { animation-delay: -5s; }
+    .phone:nth-child(3) .phone-screen.play img { animation-delay: -9s; }
+  }
+  @media (hover: hover) { .phone:hover .phone-screen.play img { animation-play-state: paused; } }
   @keyframes phone-scroll {
     0%, 10% { transform: translateY(0); }
-    55%, 65% { transform: translateY(calc(100cqh - 100%)); }
+    55%, 65% { transform: translateY(min(0px, calc(100cqh - 100%))); }
     100% { transform: translateY(0); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .phone-screen img { animation: none; }
+    .phone-screen.play img { animation: none; }
   }
   .phone-notch {
     position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
@@ -1358,6 +1363,29 @@
     new IntersectionObserver(function(entries, io){
       if (entries[0].isIntersecting) { pf.classList.add('pf-in'); io.disconnect(); }
     }, {threshold: .3}).observe(pf);
+  })();
+</script>
+
+<script>
+  // phone mockups: start from the top when scrolled into view, and only once the images have loaded
+  (function(){
+    var screens = document.querySelectorAll('.phone-screen');
+    if (!('IntersectionObserver' in window)) return;
+    function ready(el){
+      return Array.prototype.every.call(el.querySelectorAll('img'), function(i){ return i.complete && i.naturalHeight > 0; });
+    }
+    screens.forEach(function(el){
+      var visible = false;
+      function sync(){ el.classList.toggle('play', visible && ready(el)); }
+      el.querySelectorAll('img').forEach(function(i){ i.addEventListener('load', sync); });
+      // starts when 35% is showing, resets to the top once fully out of view
+      new IntersectionObserver(function(entries){
+        var e = entries[entries.length - 1];
+        if (e.intersectionRatio >= .35) visible = true;
+        else if (!e.isIntersecting) visible = false;
+        sync();
+      }, {threshold: [0, .35]}).observe(el);
+    });
   })();
 </script>
 

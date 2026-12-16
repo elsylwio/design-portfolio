@@ -209,16 +209,21 @@
     aspect-ratio:1170 / 2532; container-type:size;
   }
   .phone-screen img{display:block; width:100%; height:auto; cursor:zoom-in;}
-  .phone-screen.scrolling img{animation:phone-scroll 24s ease-in-out infinite;}
-  .phone:nth-child(2) .phone-screen.scrolling img{animation-duration:20s; animation-delay:-5s;}
-  .phone:nth-child(3) .phone-screen.scrolling img{animation-duration:16s; animation-delay:-9s;}
-  .phone:hover .phone-screen.scrolling img{animation-play-state:paused;}
+  /* .play is added by JS when the phone is in view; on mobile it always starts from the top */
+  .phone-screen.scrolling.play img{animation:phone-scroll 24s ease-in-out infinite;}
+  .phone:nth-child(2) .phone-screen.scrolling.play img{animation-duration:20s;}
+  .phone:nth-child(3) .phone-screen.scrolling.play img{animation-duration:16s;}
+  @media(min-width:701px){ /* side by side: stagger the three phones */
+    .phone:nth-child(2) .phone-screen.scrolling.play img{animation-delay:-5s;}
+    .phone:nth-child(3) .phone-screen.scrolling.play img{animation-delay:-9s;}
+  }
+  @media (hover:hover){.phone:hover .phone-screen.scrolling.play img{animation-play-state:paused;}}
   @keyframes phone-scroll{
     0%, 10% {transform:translateY(0);}
-    55%, 65% {transform:translateY(calc(100cqh - 100%));}
+    55%, 65% {transform:translateY(min(0px, calc(100cqh - 100%)));}
     100% {transform:translateY(0);}
   }
-  @media (prefers-reduced-motion: reduce){.phone-screen.scrolling img{animation:none;}}
+  @media (prefers-reduced-motion: reduce){.phone-screen.scrolling.play img{animation:none;}}
   .phone-notch{
     position:absolute; top:10px; left:50%; transform:translateX(-50%);
     width:34%; height:22px; background:#1c1c1e;
@@ -230,14 +235,16 @@
   .flow-demo-wrap{max-width:300px; margin:0 auto;}
   .flow-state{
     position:absolute; top:0; left:0; width:100%; height:100%;
-    opacity:0; animation:12s linear infinite;
+    opacity:0;
   }
+  .flow-state:nth-child(1){opacity:1;}
+  .flow-demo.play .flow-state{animation:12s linear infinite;}
   .flow-state:nth-child(1), .flow-state:nth-child(2){background:#f2f4f5;}
   .flow-state img{cursor:default;}
   .flow-bar{position:absolute; bottom:0; left:0; width:100%;}
-  .flow-state:nth-child(1){animation-name:fs1;}
-  .flow-state:nth-child(2){animation-name:fs2;}
-  .flow-state:nth-child(3){animation-name:fs3;}
+  .flow-demo.play .flow-state:nth-child(1){animation-name:fs1;}
+  .flow-demo.play .flow-state:nth-child(2){animation-name:fs2;}
+  .flow-demo.play .flow-state:nth-child(3){animation-name:fs3;}
   @keyframes fs1{0%,31%{opacity:1}35%,100%{opacity:0}}
   @keyframes fs2{0%,31%{opacity:0}35%,64%{opacity:1}68%,100%{opacity:0}}
   @keyframes fs3{0%,64%{opacity:0}68%,100%{opacity:1}}
@@ -245,16 +252,15 @@
     position:absolute; width:13%; aspect-ratio:1; border-radius:50%;
     background:rgba(210,79,128,.35); border:2px solid rgba(210,79,128,.85);
     translate:-50% -50%; opacity:0; pointer-events:none;
-    animation:12s linear infinite;
   }
-  .tap.t1{animation-name:tap1;}
-  .tap.t2{animation-name:tap2;}
+  .flow-demo.play .tap{animation:12s linear infinite;}
+  .flow-demo.play .tap.t1{animation-name:tap1;}
+  .flow-demo.play .tap.t2{animation-name:tap2;}
   @keyframes tap1{0%,24%{opacity:0;transform:scale(.4)}27%{opacity:1;transform:scale(1)}31%{opacity:0;transform:scale(1.7)}32%,100%{opacity:0;transform:scale(.4)}}
   @keyframes tap2{0%,57%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1)}64%{opacity:0;transform:scale(1.7)}65%,100%{opacity:0;transform:scale(.4)}}
-  .phone:hover .flow-state, .phone:hover .tap{animation-play-state:paused;}
+  @media (hover:hover){.phone:hover .flow-demo.play .flow-state, .phone:hover .flow-demo.play .tap{animation-play-state:paused;}}
   @media (prefers-reduced-motion: reduce){
-    .flow-state, .tap{animation:none;}
-    .flow-state:nth-child(1){opacity:1;}
+    .flow-demo.play .flow-state, .flow-demo.play .tap{animation:none;}
   }
 
   /* TODO markers: things only the author can fill in. Remove before publishing. */
@@ -959,6 +965,29 @@
     }
     window.addEventListener('load', function(){
       setTimeout(function(){ tip.style.opacity = 1; requestAnimationFrame(frame); }, 350);
+    });
+  })();
+</script>
+
+<script>
+  // phone mockups: start from the top when scrolled into view, and only once the images have loaded
+  (function(){
+    var screens = document.querySelectorAll('.phone-screen.scrolling, .phone-screen.flow-demo');
+    if (!('IntersectionObserver' in window)) return;
+    function ready(el){
+      return Array.prototype.every.call(el.querySelectorAll('img'), function(i){ return i.complete && i.naturalHeight > 0; });
+    }
+    screens.forEach(function(el){
+      var visible = false;
+      function sync(){ el.classList.toggle('play', visible && ready(el)); }
+      el.querySelectorAll('img').forEach(function(i){ i.addEventListener('load', sync); });
+      // starts when 35% is showing, resets to the top once fully out of view
+      new IntersectionObserver(function(entries){
+        var e = entries[entries.length - 1];
+        if (e.intersectionRatio >= .35) visible = true;
+        else if (!e.isIntersecting) visible = false;
+        sync();
+      }, {threshold: [0, .35]}).observe(el);
     });
   })();
 </script>
